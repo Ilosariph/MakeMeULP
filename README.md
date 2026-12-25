@@ -5,6 +5,7 @@ the content of this Repo allows you to export the following Keycaps with an Cher
 - DES
 - Chicago Stenographer
 - mnhTTn
+- KLP Lamé
 - your own (experimental) 
 
 Furthmore, you can adjust the following: 
@@ -43,6 +44,7 @@ Open one of the base customizers in `profiles/` with a current OpenSCAD build
 - `profiles/ULP_DES.scad` — DES 17×17 ULP profile
 - `profiles/ULP_Subliminal_Contradiction.scad` — SC family (`Alpha` / `Convex`; `MX` / `Choc`)
 - `profiles/ULP_mnhttn.scad` — mnhTTn keycap with ULP socket cut (`spacing`: `MX` / `Choc`)
+- `profiles/ULP_KLP_Lame.scad` — KLP Lamé (`variant`: Normal / Thumb / Saddle, plain, `_Homing`, `_Tilted`; `spacing`: `Native` 17.5×16.5 / `Choc` / `MX`)
 
 Use the Customizer controls for keycap shape, fit, wall presets, print presets,
 and optional sprue batches.
@@ -156,6 +158,8 @@ This repository combines several separately licensed components:
 - SC exterior meshes in `libraries/SC/`: Pseudoku's Subliminal Contradiction
   release — **CC BY-NC 4.0** (non-commercial; see `libraries/SC/LICENSE.md`).
 - `mnhttn` source in `reference/mnhttn/`: fooker/mnhttn — **CC0-1.0**.
+- KLP Lamé blanks in `libraries/KLP/`: Nikita Shirokov (braindefender) —
+  **CC BY-SA 4.0** (see `libraries/KLP/LICENSE.md`).
 - `libraries/scad-utils/`: Oskar Linde — **MIT/BSD**; `threads.scad`: Dan
   Kirshner — **GPL-3.0-or-later**.
 - Cherry MX ULP documents/data sheets/reference CAD: obtained via

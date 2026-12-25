@@ -23,6 +23,8 @@ own license notice as listed below. In particular, the SC exterior meshes in
   PseudonymiCaps repository): <https://github.com/jusdisgi/PseudonymiCaps>
 - **fooker** — mnhTTn keycap source model (CC0-1.0):
   <https://github.com/fooker/mnhttn>
+- **Nikita Shirokov (braindefender)** — KLP Lamé keycap source meshes
+  (CC BY-SA 4.0): <https://github.com/braindefender/KLP-Lame-Keycaps>
 - **Mike Holscher** — prior PG1316 keycap cutout reference work:
   <https://github.com/mikeholscher/zmk-config-mikefive/tree/main/files/custom-keycaps>
   (referenced for credit; old Kailh/PG1316 profile code is not bundled in the
@@ -41,6 +43,7 @@ own license notice as listed below. In particular, the SC exterior meshes in
 | Root repo history and inherited ULP profile code (`profiles/ULP_Chicago_Steno.scad`, `profiles/ULP_DES.scad`, wrappers) | Pseudoku → zzeneg → jusdisgi lineage; ULP modifications added here | **GPL-3.0** (root `LICENSE`) | Modified for Cherry MX ULP subtractive sockets, curated controls, print presets and sprue grids. |
 | `profiles/ULP_Subliminal_Contradiction.scad`, `profiles/ULP_mnhttn.scad` and SC/mnhttn-specific code | Added here using licensed source assets | **GPL-3.0** for code; SC assets remain CC BY-NC 4.0 | See separate SC and mnhttn notices below. |
 | `libraries/SC/*` | Pseudoku / Subliminal Contradiction release | **CC BY-NC 4.0** (`libraries/SC/LICENSE.md`) | Modified: exterior surfaces extracted/solidized, hollow cavity and MX stem removed, flat base closed at `z=0`. Non-commercial restriction applies. See `libraries/SC/README.md` for per-asset source mapping. |
+| `libraries/KLP/*` | Nikita Shirokov (braindefender) / KLP Lamé Keycaps | **CC BY-SA 4.0** (`libraries/KLP/LICENSE.md`) | Modified: rim moved to `z=0`, Choc stem and cavity removed, flat base closed; Saddle Tilted rebuilt, Thumb Homing added. Derived STLs exported from `profiles/ULP_KLP_Lame.scad` stay CC BY-SA 4.0. See `libraries/KLP/README.md`. |
 | `reference/mnhttn/*` | fooker / mnhTTn | **CC0-1.0** | Source `mnhttn.stl`/`.step`; attribution is still given here as a courtesy. |
 | `libraries/scad-utils/*` | Oskar Linde and contributors | **MIT** (`libraries/scad-utils/LICENSE`); some file headers say **BSD** | Preserve `LICENSE` and per-file copyright/BSD notices. `spline.scad` credits Sergei Kuzmin. |
 | `libraries/threads.scad` | Dan Kirshner | **GPL-3.0-or-later** | Keep the existing header and attribution. |
