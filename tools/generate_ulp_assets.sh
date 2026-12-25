@@ -6,9 +6,16 @@
 #                   smaller top connection plate with chamfered outer edges:
 #                   bottom 14x14 mm at z=1.35 -> top 11.2x11.2 mm at z=1.80.
 #                   This is the single-sheet socket connection (volume ~122.6 mm^3).
-# ULP_Cutout.stl  : 15 x 15 box from z=-2.0..1.8 minus ULP_Insert.stl. The part
+# ULP_Cutout.stl  : 15 x 15 box from z=-2.0..1.36 minus ULP_Insert.stl. The part
 #                   below z=0 is the socket keepout block into the empty switch
 #                   space (no material may remain below the cap base there).
+#                   The box stops just below the top of the trimmed lower socket
+#                   (z=1.365; 1.36 avoids coplanar faces that OpenSCAD's CGAL
+#                   rejects as not closed): above
+#                   it the solid cap stays solid, like the reference cap's
+#                   ceiling. (A box up to z=1.8 cut a closed ~0.45 mm void ring
+#                   above the tapered plate edge, floored by a 0.02..0.45 mm
+#                   sheet, into every solid cap.)
 # ULP_Keepout.stl : standalone 15 x 15 x 2 keepout block for z=-2.0..0.
 #
 # Usage:
@@ -74,9 +81,13 @@ if len(insert.split(only_watertight=False)) != 1:
     raise SystemExit("ULP insert is not a single connected component")
 insert.export(tmp / "ULP_Insert.stl")
 
-# 15x15x3.8 box spanning z=-2.0..1.8, minus insert = cutter + keepout volume.
-box = trimesh.creation.box(extents=[15.0, 15.0, 3.8])
-box.apply_translation([0.0, 0.0, -0.1])
+# 15x15 box spanning z=-2.0..1.36 (just below the z=1.365 top of the trimmed
+# lower socket; exactly 1.365 gives coplanar faces / edge contacts that
+# OpenSCAD 2021 CGAL rejects), minus insert = cutter + keepout volume. Nothing
+# above it is cut: going up to z=1.8 would leave a closed void ring above the
+# tapered plate's thin edge.
+box = trimesh.creation.box(extents=[15.0, 15.0, 3.36])
+box.apply_translation([0.0, 0.0, -0.32])
 cutout = trimesh.boolean.difference([box, insert], engine="manifold")
 if not cutout.is_watertight:
     raise SystemExit("ULP cutout is not watertight")

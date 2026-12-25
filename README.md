@@ -338,11 +338,28 @@ plus one continuous smaller top connection plate with chamfered outer edges:
 14×14 mm at `z = 1.35` tapering inward to 11.2×11.2 mm at `z = 1.80`. The
 full 15×15 thick top plate above `z ≈ 1.37` is removed; the insert is one
 connected watertight piece (`122.57 mm³` vs `148.49 mm³` original).
-`ULP_Cutout.stl` is the 15×15 socket cutter from `z = -2.0..1.8`
-(`732.43 mm³`), with the below-base keepout block (`z = -2..0`) over the
+`ULP_Cutout.stl` is the 15×15 socket cutter from `z = -2.0..1.36`
+(`703.37 mm³`), with the below-base keepout block (`z = -2..0`) over the
 socket footprint, so no material can remain in the empty switch space below
 the cap base. `ULP_Keepout.stl` is that below-base block standalone;
-`ulp_keepout()` exposes the same block parametrically. All ULP profiles use
+`ulp_keepout()` exposes the same block parametrically.
+
+The cutter box stops at `z = 1.36`, just below the top of the trimmed lower
+socket (`z = 1.365`), so the pocket ceiling is flat and solid at `z = 1.35`
+like the reference cap's. It used to reach
+`z = 1.8`: above the tapered plate's outer edge that cut a closed void ring
+(~0.45 mm tall, ~29 mm³) into every solid cap, over a 0.02–0.45 mm floor that
+cannot be printed and traps powder/resin. Clips, fins and the spring fin are
+unchanged (nothing below `z = 1.35` moved).
+
+![Socket ceiling before/after](docs/socket_ceiling_fix.png)
+
+Follow-up: the `top_wall_mode` presets (`sc_wall_cavity_z`, mnhttn `+1.8`) are
+still calibrated against the old 1.8 mm edge ceiling, so they now leave
+thicker walls than labelled (e.g. SC "0.5mm" ≈ 0.9 mm). The SC edge/corner
+relief is no longer needed.
+
+All ULP profiles use
 the subtractive `ulp_cutout()` path:
 
 ```openscad
