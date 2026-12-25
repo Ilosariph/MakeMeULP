@@ -21,9 +21,10 @@ variant = "Normal"; // [Normal, Normal_Homing, Normal_Tilted, Thumb, Thumb_Homin
 // spacing preset: Native keeps KLP's 17.5 x 16.5 mm footprint; Choc scales
 // X/Y to 17.4 x 16.4 mm, MX to 18.06 x 18.06 mm (socket stays fixed)
 spacing = "Native"; // [Native, Choc, MX]
-// fill the cutter's thin perimeter frame above the fin tops (z 1.41..1.90, as in
-// the SC profile); without it a 0.1..0.3 mm membrane is left under a perimeter void
-edge_relief = true;
+// cut nothing above z = 1.365 (flat solid pocket ceiling like the Cherry
+// reference cap); off = shared cutter as-is, which leaves a closed ~0.45 mm
+// void ring around the socket over a 0.02..0.45 mm floor
+solid_ceiling = true;
 
 /* [Sprue batch] */
 // connect a grid of caps with breakaway rods (single STL for MJF/SLS)
@@ -89,13 +90,12 @@ module klp_cap() {
     scale([sx, sy, sz]) import(klp_file(variant), convexity = 10);
 }
 
-// Same outer edge/corner cutter relief as the SC profile.
-module klp_edge_relief() {
-    translate([0, 0, (1.41 + 1.90) / 2])
-        difference() {
-            cube([2 * 7.60, 2 * 7.60, 1.90 - 1.41], center = true);
-            cube([2 * 6.90, 2 * 6.40, 1.90 - 1.41], center = true);
-        }
+// Height of the switch-pocket ceiling; the cutter is clipped here.
+KLP_CEILING_Z = 1.365;
+
+module klp_ceiling_fill() {
+    z0 = KLP_CEILING_Z * (1 + ulp_z_clearance / 1.8);
+    translate([-10, -10, z0]) cube([20, 20, 2]);
 }
 
 module klp_cutter() {
@@ -110,7 +110,7 @@ module klp_cutter() {
         post_clearance = ulp_post_clearance,
         spring_enable = false
     );
-    if (edge_relief) klp_edge_relief();
+    if (solid_ceiling) klp_ceiling_fill();
   }
 }
 
